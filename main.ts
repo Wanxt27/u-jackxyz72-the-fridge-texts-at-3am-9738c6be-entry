@@ -18,6 +18,18 @@ function checkMessage(message: string): number {
   if (message.includes("\n") || message.includes("\r")) {
     throw new Error("message must be a single line");
   }
+  if (message !== message.trim()) {
+    throw new Error("message must not have leading or trailing whitespace");
+  }
+  if (message.includes("\t") || message.includes("  ")) {
+    throw new Error("message must not contain tabs or double spaces");
+  }
+  for (const ch of message) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code < 0x20 || code === 0x7f) {
+      throw new Error("message must not contain control characters");
+    }
+  }
   return count;
 }
 
